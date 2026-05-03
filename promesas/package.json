@@ -1,0 +1,11 @@
+{
+  "name": "promesas",
+  "version": "1.0.0",
+  "description": "ejercicios promesas ",
+  "main": "miIndex.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
