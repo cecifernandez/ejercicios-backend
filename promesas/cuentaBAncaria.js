@@ -49,3 +49,18 @@ validarSaldo(saldoCuenta, montoTransferencia)
     .finally(() => {
         console.log(`Operación finalizada.`.info);
 });
+
+const ejecutarOperacionBancaria = (saldoCuenta, montoTransferencia) => {
+    console.log(`\n--- INICIANDO OPERACIÓN BANCARIA ---`.info);
+
+    validarSaldo(saldoCuenta, montoTransferencia)
+        .then((mensajeValidacion) => {
+            console.log(mensajeValidacion);
+            return realizarTransferencia(montoTransferencia, saldoCuenta);
+        })
+        .then((mensajeTransferencia) => console.log(mensajeTransferencia))
+        .catch((error) => console.log(error))
+        .finally(() => console.log(`[Banco] Operación finalizada.\n`.info));
+};
+
+module.exports = { ejecutarOperacionBancaria };

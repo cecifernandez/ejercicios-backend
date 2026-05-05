@@ -55,3 +55,18 @@ validarCorrelativas(alumno)
     .finally(() => {
         console.log("Operación finalizada en el sistema del instituto.".info);
     });
+
+const ejecutarInscripcionInstituto = (alumno, materiaAInscribir) => {
+    console.log(`\n--- INICIANDO SISTEMA DE INSCRIPCIÓN ---`.info);
+
+    validarCorrelativas(alumno)
+        .then((mensajeValidacion) => {
+            console.log(mensajeValidacion);
+            return realizarInscripcion(alumno, materiaAInscribir);
+        })
+        .then((mensajeInscripcion) => console.log(mensajeInscripcion))
+        .catch((error) => console.log(error))
+        .finally(() => console.log("[Instituto] Operación finalizada.\n".info));
+};
+
+module.exports = { ejecutarInscripcionInstituto };

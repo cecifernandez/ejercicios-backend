@@ -51,12 +51,11 @@ const imprimirEtiqueta = (nombreProducto) => {
     
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            const disenoEtiqueta = `
-*************************************
-* ETIQUETA DE ENVÍO PRIORITARIO     *
-* Producto: ${nombreProducto} *
-* Destino: Centro de Distribución   *
-*************************************`;
+            const disenoEtiqueta = `*************************************
+                                    * ETIQUETA DE ENVÍO PRIORITARIO     *
+                                    * Producto: ${nombreProducto} *
+                                    * Destino: Centro de Distribución   *
+                                    *************************************`;
             resolve(disenoEtiqueta.success);
         }, 4000);
     });
@@ -64,7 +63,6 @@ const imprimirEtiqueta = (nombreProducto) => {
 
 const productoAVender = "Notebook";
 
-console.log(`\n--- INICIANDO SISTEMA DE MERCADO RESTRINGIDO ---`.info);
 
 validarStock(productoAVender, productos)
     .then((productoConfirmado) => {
@@ -82,3 +80,16 @@ validarStock(productoAVender, productos)
     .finally(() => {
         console.log(`Se finalizó la operación en el servidor.`.info);
     });
+
+const ejecutarOperacionMercado = (productoAVender, productos) => {
+    console.log(`\n--- INICIANDO SISTEMA DE MERCADO ---`.info);
+
+    validarStock(productoAVender, productos)
+        .then((productoConfirmado) => realizarVenta(productoConfirmado))
+        .then((nombreParaEtiqueta) => imprimirEtiqueta(nombreParaEtiqueta))
+        .then((etiquetaFinal) => console.log(etiquetaFinal))
+        .catch((error) => console.log(error))
+        .finally(() => console.log(`[Mercado] Operación finalizada.\n`.info));
+};
+
+module.exports = { ejecutarOperacionMercado };
