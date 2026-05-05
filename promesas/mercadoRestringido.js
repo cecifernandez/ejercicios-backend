@@ -9,7 +9,7 @@ colors.setTheme({
 const productos = [
     { id: 1, nombreProducto: "Notebook", precio: 1200, stock: 5 },
     { id: 2, nombreProducto: "Mouse Inalámbrico", precio: 25, stock: 15 },
-    { id: 3, nombreProducto: "Monitor 24 pulgadas", precio: 180, stock: 0 }, // Stock 0 para probar rechazos
+    { id: 3, nombreProducto: "Monitor 24 pulgadas", precio: 180, stock: 0 },
     { id: 4, nombreProducto: "Teclado Mecánico", precio: 85, stock: 10 },
     { id: 5, nombreProducto: "Auriculares Bluetooth", precio: 60, stock: 8 }
 ];
